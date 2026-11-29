@@ -48,7 +48,7 @@ func SendHTMLEmail(toAddr, subject, message string) error {
 	if err := em.SetFrom(sec.GetString("fromaddr")); err != nil {
 		return err
 	}
-	if err := em.AddTo(toAddr); err != nil {
+	if err := em.SetTo(toAddr); err != nil {
 		return err
 	}
 	em.Subject = subject
