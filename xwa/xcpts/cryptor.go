@@ -46,7 +46,11 @@ func (xc *XCryptor) DecryptString(value string) (string, error) {
 		return value, nil
 	}
 
-	return xc.Cryptor.DecryptString(value[len(xc.Prefix):])
+	plain, err := xc.Cryptor.DecryptString(value[len(xc.Prefix):])
+	if err != nil {
+		return value, err
+	}
+	return plain, nil
 }
 
 func (xc *XCryptor) EncryptBytes(plain []byte) ([]byte, error) {
@@ -70,7 +74,11 @@ func (xc *XCryptor) DecryptBytes(value []byte) ([]byte, error) {
 		return value, nil
 	}
 
-	return xc.Cryptor.DecryptBytes(value[len(xc.Prefix):])
+	plain, err := xc.Cryptor.DecryptBytes(value[len(xc.Prefix):])
+	if err != nil {
+		return value, err
+	}
+	return plain, nil
 }
 
 func (xc *XCryptor) MustEncryptString(plain string) string {
