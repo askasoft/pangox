@@ -6,7 +6,7 @@ import (
 	"testing"
 )
 
-func TestHash(t *testing.T) {
+func TestSHA256Hash(t *testing.T) {
 	tests := []struct {
 		input string
 		want  string
@@ -31,7 +31,7 @@ func TestHash(t *testing.T) {
 
 	for _, tt := range tests {
 		t.Run(tt.input, func(t *testing.T) {
-			got := Hash(tt.input)
+			got := SHA256Hash(tt.input)
 			if got != tt.want {
 				t.Errorf("Hash(%q) = %s, want %s", tt.input, got, tt.want)
 			}

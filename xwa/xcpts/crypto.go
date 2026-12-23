@@ -11,11 +11,12 @@ import (
 )
 
 var (
+	Hash    = SHA256Hash
 	Cryptor = cpt.NewAes256GCMCryptor
 	Prefix  = "enc:"
 )
 
-func Hash(s string) string {
+func SHA256Hash(s string) string {
 	return fmt.Sprintf("%x", sha256.Sum256(str.UnsafeBytes(s)))
 }
 
