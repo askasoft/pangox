@@ -29,7 +29,7 @@ func IsEncryptedBytes(s []byte) bool {
 }
 
 func EncryptString(secret, hkdfinfo, plain string) (string, error) {
-	if IsEncryptedString(plain) {
+	if len(plain) == 0 {
 		return plain, nil
 	}
 
@@ -59,7 +59,7 @@ func DecryptString(secret, hkdfinfo, value string) (string, error) {
 }
 
 func EncryptBytes(secret, hkdfinfo string, plain []byte) ([]byte, error) {
-	if IsEncryptedBytes(plain) {
+	if len(plain) == 0 {
 		return plain, nil
 	}
 

@@ -29,7 +29,7 @@ func (xc *XCryptor) IsEncryptedBytes(s []byte) bool {
 }
 
 func (xc *XCryptor) EncryptString(plain string) (string, error) {
-	if xc.IsEncryptedString(plain) {
+	if len(plain) == 0 {
 		return plain, nil
 	}
 
@@ -54,7 +54,7 @@ func (xc *XCryptor) DecryptString(value string) (string, error) {
 }
 
 func (xc *XCryptor) EncryptBytes(plain []byte) ([]byte, error) {
-	if xc.IsEncryptedBytes(plain) {
+	if len(plain) == 0 {
 		return plain, nil
 	}
 

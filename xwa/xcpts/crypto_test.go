@@ -4,6 +4,8 @@ import (
 	"crypto/sha256"
 	"fmt"
 	"testing"
+
+	"github.com/askasoft/pango/ran"
 )
 
 func TestSHA256Hash(t *testing.T) {
@@ -40,13 +42,23 @@ func TestSHA256Hash(t *testing.T) {
 }
 
 func TestEncryptDecryptString(t *testing.T) {
-	username := "x@x.com"
-	password := "trusttrusttrusttrust"
+	secret, hkdfinfo := "secret", "info"
 
-	encpass := MustEncryptString(username, "pwd", password)
+	raws := []string{"enc:"}
+	for i := range 1000 {
+		raws = append(raws, ran.RandString(i))
+	}
 
-	decpass := MustDecryptString(username, "pwd", encpass)
-	if password != decpass {
-		t.Errorf("%s: E(%s) != D(%s)", password, encpass, decpass)
+	for _, raw := range raws {
+		enc := MustEncryptString(secret, hkdfinfo, raw)
+
+		if raw != "" && !IsEncryptedString(enc) {
+			t.Fatalf("%s -> %s : not a encrypted string", raw, enc)
+		}
+
+		dec := MustDecryptString(secret, hkdfinfo, enc)
+		if raw != dec {
+			t.Fatalf("%s: E(%s) != D(%s)", raw, enc, dec)
+		}
 	}
 }
