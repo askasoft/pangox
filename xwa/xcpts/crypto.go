@@ -2,7 +2,7 @@ package xcpts
 
 import (
 	"crypto/sha256"
-	"fmt"
+	"encoding/hex"
 
 	"github.com/askasoft/pango/bye"
 	"github.com/askasoft/pango/cpt"
@@ -17,7 +17,8 @@ var (
 )
 
 func SHA256Hash(s string) string {
-	return fmt.Sprintf("%x", sha256.Sum256(str.UnsafeBytes(s)))
+	h := sha256.Sum256(str.UnsafeBytes(s))
+	return hex.EncodeToString(h[:])
 }
 
 func IsEncryptedString(s string) bool {

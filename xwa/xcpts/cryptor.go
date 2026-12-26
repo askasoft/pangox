@@ -1,6 +1,7 @@
 package xcpts
 
 import (
+	"github.com/askasoft/pango/asg"
 	"github.com/askasoft/pango/bye"
 	"github.com/askasoft/pango/cpt"
 	"github.com/askasoft/pango/gog"
@@ -12,12 +13,12 @@ type XCryptor struct {
 	Prefix  string
 }
 
-func NewCryptor(secret, hkdfinfo string) (*XCryptor, error) {
+func NewCryptor(secret, hkdfinfo string, prefix ...string) (*XCryptor, error) {
 	c, err := Cryptor(secret, hkdfinfo)
 	if err != nil {
 		return nil, err
 	}
-	return &XCryptor{Cryptor: c, Prefix: Prefix}, nil
+	return &XCryptor{Cryptor: c, Prefix: asg.First(prefix, Prefix)}, nil
 }
 
 func (xc *XCryptor) IsEncryptedString(s string) bool {
